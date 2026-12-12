@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>تحدي الرياضيات | قناة أ/ عماد بخيت التعليمية</title>
+<style>
+:root{
+  --bg1:#0f2027; --bg2:#203a43; --bg3:#2c5364;
+  --card:#ffffff; --ink:#1a2733; --muted:#5b6b7a;
+  --gold:#f6b93b; --teal:#1abc9c; --red:#e74c3c; --green:#27ae60;
+  --opt:#f4f7fa; --opt-border:#d9e2ec;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;min-height:100%;}
+body{
+  font-family:"Segoe UI", Tahoma, "Noto Kufi Arabic", Arial, sans-serif;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+  color:var(--ink); min-height:100vh; display:flex; flex-direction:column; align-items:center;
+  padding:12px;
+}
+.wrap{width:100%; max-width:640px; margin:auto;}
+.brand{
+  text-align:center; color:#eaf2f8; margin:6px 0 14px;
+}
+.brand h1{font-size:1.05rem; margin:0; font-weight:700; letter-spacing:.3px;}
+.brand p{font-size:.72rem; margin:3px 0 0; color:#b8c9d6;}
+.card{
+  background:var(--card); border-radius:20px; padding:22px 20px;
+  box-shadow:0 18px 50px rgba(0,0,0,.35); width:100%;
+}
+/* ---------- start screen ---------- */
+.logo-badge{
+  width:86px;height:86px;margin:0 auto 14px;border-radius:50%;
+  background:linear-gradient(145deg,var(--gold),#e58e26);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem; box-shadow:0 8px 22px rgba(246,185,59,.45);
+}
+.center{text-align:center;}
+.gtitle{font-size:1.7rem;font-weight:800;margin:4px 0 2px;color:var(--ink);}
+.gsub{color:var(--muted);font-size:.92rem;margin:0 0 14px;}
+.rules{
+  text-align:right; background:#f7fafc; border:1px solid #e3ebf2;
+  border-radius:14px; padding:12px 16px; margin:0 0 18px; font-size:.86rem; color:#33475b;
+}
+.rules li{margin:5px 0;}
+.btn{
+  display:block; width:100%; border:none; cursor:pointer;
+  background:linear-gradient(145deg,var(--teal),#148f77); color:#fff;
+  font-size:1.15rem; font-weight:700; padding:15px; border-radius:14px;
+  font-family:inherit; box-shadow:0 8px 20px rgba(26,188,156,.35);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:active{transform:scale(.97);}
+.btn.ghost{background:#eef3f7;color:#33475b;box-shadow:none;margin-top:10px;font-size:.95rem;}
+/* ---------- HUD ---------- */
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.hud .pill{
+  background:#f0f5f9;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;color:#33475b;
+  display:flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.hud .pill b{color:var(--ink);}
+.lesson-tag{
+  display:inline-block;background:#eafaf5;color:#0f8a6d;border:1px solid #bfe9dc;
+  font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:10px;
+}
+.timerbar{height:8px;background:#e8eef3;border-radius:99px;overflow:hidden;margin-bottom:16px;}
+.timerbar>div{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#4fd1b5);transition:width .2s linear;}
+.timerbar.low>div{background:linear-gradient(90deg,var(--red),#ff7a5c);}
+.qtext{font-size:1.12rem;font-weight:700;line-height:1.9;margin:0 0 18px;color:var(--ink);}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;font-style:italic;background:#f2f6fa;border-radius:8px;padding:1px 8px;margin:0 2px;}
+.opts{display:grid;grid-template-columns:1fr;gap:10px;}
+.opt{
+  display:flex;align-items:center;gap:12px;text-align:right;width:100%;
+  background:var(--opt);border:2px solid var(--opt-border);border-radius:14px;
+  padding:13px 14px;font-size:1rem;font-family:inherit;font-weight:600;color:#2b3a49;
+  cursor:pointer;transition:border-color .12s, background .12s, transform .12s;
+}
+.opt:active{transform:scale(.98);}
+.opt .key{
+  flex:0 0 34px;height:34px;border-radius:10px;background:#fff;border:1.5px solid var(--opt-border);
+  display:flex;align-items:center;justify-content:center;font-weight:800;color:#7d8fa1;font-size:.9rem;
+}
+.opt.correct{background:#e9f9f0;border-color:var(--green);color:#145a32;}
+.opt.correct .key{background:var(--green);border-color:var(--green);color:#fff;}
+.opt.wrong{background:#fdecea;border-color:var(--red);color:#922b21;}
+.opt.wrong .key{background:var(--red);border-color:var(--red);color:#fff;}
+.opt.dim{opacity:.45;}
+/* ---------- feedback ---------- */
+.feedback{
+  margin-top:16px;border-radius:14px;padding:14px 16px;font-size:.9rem;line-height:1.8;
+  display:none;
+}
+.feedback.show{display:block;animation:pop .25s ease;}
+.feedback.ok{background:#e9f9f0;border:1.5px solid #a9e5c5;color:#145a32;}
+.feedback.no{background:#fdecea;border:1.5px solid #f5b7b1;color:#7b241c;}
+.feedback .fb-title{font-weight:800;font-size:1.05rem;margin-bottom:4px;}
+.feedback .pts{font-weight:800;color:#b9770e;}
+@keyframes pop{from{transform:scale(.96);opacity:0;}to{transform:scale(1);opacity:1;}}
+/* ---------- final ---------- */
+.score-big{font-size:3.4rem;font-weight:800;color:var(--gold);margin:6px 0;line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.06);}
+.stars{font-size:2rem;letter-spacing:6px;margin:4px 0 10px;}
+.stat-row{display:flex;gap:10px;justify-content:center;margin:14px 0 18px;flex-wrap:wrap;}
+.stat{background:#f4f8fb;border-radius:12px;padding:10px 16px;min-width:96px;}
+.stat .v{font-size:1.25rem;font-weight:800;color:var(--ink);}
+.stat .l{font-size:.72rem;color:var(--muted);margin-top:2px;}
+.best{font-size:.82rem;color:var(--muted);margin-bottom:16px;}
+.footer-note{text-align:center;color:#9fb4c4;font-size:.7rem;margin-top:14px;}
+@media (min-width:560px){
+  .opts{grid-template-columns:1fr 1fr;}
+  .qtext{font-size:1.2rem;}
+}
+#muteBtn{background:none;border:none;cursor:pointer;font-size:1.05rem;color:#33475b;}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <div class="brand">
+    <h1>قناة أ/ عماد بخيت التعليمية</h1>
+    <p>مدرسة عين خالد الثانوية للبنين</p>
+  </div>
+
+  <!-- START -->
+  <div class="card center" id="startScreen">
+    <div class="logo-badge" style="font-family:'Cambria Math','Times New Roman',serif;">∑</div>
+    <div class="gtitle">تحدي الرياضيات</div>
+    <p class="gsub">الصف الحادي عشر (أدبي) — مراجعة الفصل الدراسي الأول</p>
+    <ul class="rules">
+      <li>⏱️ <b>16 سؤالًا</b>، ولكل سؤال <b>40 ثانية</b>.</li>
+      <li>⚡ كلما أجبت أسرع، حصلت على <b>نقاط أكثر</b>.</li>
+      <li>🔥 الإجابات الصحيحة المتتالية تمنحك <b>نقاط سلسلة إضافية</b>.</li>
+      <li>💡 بعد كل إجابة يظهر لك <b>تفسير قصير يثبّت المعلومة</b>.</li>
+    </ul>
+    <button class="btn" onclick="startGame()">ابدأ التحدي 🚀</button>
+    <div class="best" id="bestStart"></div>
+  </div>
+
+  <!-- GAME -->
+  <div class="card" id="gameScreen" style="display:none;">
+    <div class="hud">
+      <div class="pill">سؤال <b id="qNum">1</b> / <span id="qTotal">16</span></div>
+      <div class="pill">⭐ <b id="scoreNow">0</b></div>
+      <div class="pill">🔥 <b id="streakNow">0</b></div>
+      <div style="flex:1"></div>
+      <button id="muteBtn" title="الصوت" onclick="toggleMute()">🔊</button>
+    </div>
+    <div class="timerbar" id="tbar"><div id="tfill"></div></div>
+    <div class="lesson-tag" id="lessonTag"></div>
+    <p class="qtext" id="qText"></p>
+    <div class="opts" id="opts"></div>
+    <div class="feedback" id="feedback">
+      <div class="fb-title" id="fbTitle"></div>
+      <div id="fbBody"></div>
+      <div style="margin-top:8px;font-size:.75rem;color:#7d8fa1;">اضغط في أي مكان للمتابعة…</div>
+    </div>
+  </div>
+
+  <!-- FINAL -->
+  <div class="card center" id="finalScreen" style="display:none;">
+    <div class="gtitle" id="finalTitle">انتهى التحدي!</div>
+    <div class="stars" id="stars"></div>
+    <div class="score-big" id="finalScore">0</div>
+    <p class="gsub" id="finalMsg"></p>
+    <div class="stat-row">
+      <div class="stat"><div class="v" id="statCorrect">0</div><div class="l">إجابة صحيحة</div></div>
+      <div class="stat"><div class="v" id="statAcc">0%</div><div class="l">الدقة</div></div>
+      <div class="stat"><div class="v" id="statBestStreak">0</div><div class="l">أطول سلسلة 🔥</div></div>
+    </div>
+    <div class="best" id="bestFinal"></div>
+    <button class="btn" onclick="startGame()">العب مرة أخرى 🔁</button>
+  </div>
+
+  <div class="footer-note">أسئلة من بنك أسئلة التبني الأكاديمي — قسم الرياضيات</div>
+</div>
+
+<script>
+"use strict";
+/* ============ بنك الأسئلة (مدقق حسابيًا) ============ */
+const POOL = [
+ {tag:"1-5 خط الانحدار", q:'تمثل المعادلة <span class="math">y = 0.038x + 3.667</span> خط الانحدار الذي يربط بين كمية مياه الأمطار (سم) وكمية التبن (طن). ما توقع كمية التبن عند سقي الأرض بـ 28 سم من المياه؟',
+  o:["3.716 طن","4.731 طن","460 طن","640 طن"], c:1,
+  w:"نعوّض عن x بـ 28: <span class='math'>0.038×28 + 3.667 = 4.731</span> طن."},
+ {tag:"1-5 خط الانحدار", q:'معادلة خط الانحدار التي تربط كتلة جسم <span class="math">x</span> بالجرام وامتداد زنبرك <span class="math">y</span> بالسنتيمتر هي <span class="math">y = 0.087x + 46.1</span>. ما معنى الميل في هذا السياق؟',
+  o:["ازدياد طول الزنبرك 46.1 cm لكل 1 g من الكتلة","نقصان طول الزنبرك 46.1 cm لكل 1 g من الكتلة","ازدياد طول الزنبرك 0.087 cm لكل 1 g من الكتلة","نقصان طول الزنبرك 0.87 cm لكل 1 g من الكتلة"], c:2,
+  w:"الميل هو معامل x أي 0.087، وهو موجب، فيزداد الطول 0.087 سم لكل جرام إضافي."},
+ {tag:"1-5 خط الانحدار", q:"هناك ارتباط سالب قوي بين عدد الساعات بعد غروب الشمس ودرجات الحرارة. أي قيمة تمثل معامل الارتباط؟",
+  o:['<span class="math">r = −0.95</span>','<span class="math">r = −0.13</span>','<span class="math">r = 0.13</span>','<span class="math">r = 0.95</span>'], c:0,
+  w:"سالب قوي يعني قيمة سالبة قريبة من −1، أي −0.95."},
+ {tag:"1-5 خط الانحدار", q:'إذا كان ميل خط الانحدار <span class="math">a = 0.44</span> والمقطع <span class="math">b = −0.16</span>، فما معادلة خط الانحدار؟',
+  o:['<span class="math">y = 0.44x + 0.16</span>','<span class="math">y = 0.44x − 0.16</span>','<span class="math">y = 0.16x + 0.44</span>','<span class="math">y = 0.16x − 0.44</span>'], c:1,
+  w:"المعادلة <span class='math'>y = ax + b</span>؛ نعوّض a=0.44 وb=−0.16 فنحصل على <span class='math'>y = 0.44x − 0.16</span>."},
+ {tag:"1-5 خط الانحدار", q:'للبيانات <span class="math">x: 1, 4, 5, 7</span> و <span class="math">y: 3, 5, 8, 10</span> فإن معامل الارتباط r يساوي تقريبًا:',
+  o:["0.42","0.97","−0.97","−0.15"], c:1,
+  w:"بتطبيق قانون معامل الارتباط: <span class='math'>r ≈ 0.965 ≈ 0.97</span>، ارتباط طردي قوي."},
+ {tag:"1-5 خط الانحدار", q:'للبيانات نفسها <span class="math">x: 1, 4, 5, 7</span> و <span class="math">y: 3, 5, 8, 10</span>، معادلة خط الانحدار هي:',
+  o:['<span class="math">y = 1.2x + 1.4</span>','<span class="math">y = 1.4x + 1.2</span>','<span class="math">y = −1.2x + 1.4</span>','<span class="math">y = 1.2x − 1.4</span>'], c:0,
+  w:"الميل <span class='math'>a = 90/75 = 1.2</span> والمقطع <span class='math'>b = 6.5 − 1.2×4.25 = 1.4</span>."},
+ {tag:"1-5 خط الانحدار", q:'للبيانات <span class="math">x: 4, 6, 8, 5</span> و <span class="math">y: 7, 5, 2, 8</span>، ما نوع الارتباط بين المتغيرين؟',
+  o:["ارتباط طردي قوي","ارتباط سالب قوي","لا يوجد ارتباط","ارتباط طردي ضعيف"], c:1,
+  w:"معامل الارتباط <span class='math'>r ≈ −0.92</span>، قيمة سالبة قريبة من −1، فالارتباط سالب قوي."},
+ {tag:"2-1 الدوال الأسية", q:'ما مدى الدالة الأسية <span class="math">f(x) = 3.2(2.5)<sup>x</sup></span> ؟',
+  o:['<span class="math">y &gt; 0</span>','<span class="math">y &gt; 3.2</span>','<span class="math">y &gt; 2.5</span>','<span class="math">y &gt; 5.7</span>'], c:0,
+  w:"الدالة الأسية <span class='math'>a·b<sup>x</sup></span> (بـ a موجبة) موجبة دائمًا، فمداها <span class='math'>y &gt; 0</span>."},
+ {tag:"2-1 الدوال الأسية", q:'ما مجال الدالة الأسية <span class="math">f(x) = 3.2(2.5)<sup>x</sup></span> ؟',
+  o:['<span class="math">x &gt; 0</span>','<span class="math">x &gt; 3.2</span>','<span class="math">x &gt; 2.5</span>',"مجموعة الأعداد الحقيقية"], c:3,
+  w:"الأس x يقبل أي عدد حقيقي، فمجال كل دالة أسية هو مجموعة الأعداد الحقيقية."},
+ {tag:"2-1 الدوال الأسية", q:'للدالة <span class="math">f(x) = 3(5)<sup>x</sup></span>، ما خط التقارب؟',
+  o:['<span class="math">y = 0</span>','<span class="math">x = 0</span>','<span class="math">y = 3</span>','<span class="math">y = 5</span>'], c:0,
+  w:"خط تقارب الدالة الأسية <span class='math'>a·b<sup>x</sup></span> هو محور x أي <span class='math'>y = 0</span>."},
+ {tag:"2-1 الدوال الأسية", q:'الدالة الأسية الممثلة في الجدول <span class="math">(0,3) (1,6) (2,12) (3,24)</span> هي:',
+  o:['<span class="math">f(x) = 2(3)<sup>x</sup></span>','<span class="math">f(x) = 3(3)<sup>x</sup></span>','<span class="math">f(x) = 3(2)<sup>x</sup></span>','<span class="math">f(x) = 6(2)<sup>x</sup></span>'], c:2,
+  w:"القيمة الابتدائية a=3 (عند x=0)، والنسبة الثابتة <span class='math'>6÷3 = 2</span>، إذن <span class='math'>f(x)=3(2)<sup>x</sup></span>."},
+ {tag:"2-1 الدوال الأسية", q:'للدالة <span class="math">f(x) = 3(0.4)<sup>x</sup></span>، ما قيمة <span class="math">f(−1)</span> ؟',
+  o:["1.2","7.5","0.48","−1.2"], c:1,
+  w:"<span class='math'>f(−1) = 3÷0.4 = 7.5</span>؛ الأس السالب يقلب الكسر."},
+ {tag:"2-2 النمو والاضمحلال الأسي", q:'أي الدوال التالية دالة نمو أسي؟',
+  o:['<span class="math">f(x) = 2(0.07)<sup>x</sup></span>','<span class="math">f(x) = 2(0.2)<sup>x</sup></span>','<span class="math">f(x) = 3(0.4)<sup>x</sup></span>','<span class="math">f(x) = 3(1.2)<sup>x</sup></span>'], c:3,
+  w:"النمو الأسي يكون عندما الأساس أكبر من 1، وهنا <span class='math'>b = 1.2 &gt; 1</span>."},
+ {tag:"2-2 النمو والاضمحلال الأسي", q:"أي الدوال تمثل نموًا أسيًا قيمته الابتدائية 20 وعامل نموه 1.25؟",
+  o:['<span class="math">f(x) = 20(1 + 1.25%)<sup>x</sup></span>','<span class="math">f(x) = 20(1 − 1.25%)<sup>x</sup></span>','<span class="math">f(x) = 20(1.25%)<sup>x</sup></span>','<span class="math">f(x) = 20(1.25)<sup>x</sup></span>'], c:3,
+  w:"عامل النمو نفسه هو الأساس: <span class='math'>f(x) = a·b<sup>x</sup> = 20(1.25)<sup>x</sup></span>."},
+ {tag:"2-2 النمو والاضمحلال الأسي", q:"أي الدوال تمثل اضمحلالًا أسيًا قيمته الابتدائية 100 وعامل اضمحلاله 0.95؟",
+  o:['<span class="math">f(x) = 100(1 + 0.95)<sup>x</sup></span>','<span class="math">f(x) = 100(1 − 0.95)<sup>x</sup></span>','<span class="math">f(x) = 100(0.95%)<sup>x</sup></span>','<span class="math">f(x) = 100(0.95)<sup>x</sup></span>'], c:3,
+  w:"عامل الاضمحلال هو الأساس نفسه (أصغر من 1): <span class='math'>100(0.95)<sup>x</sup></span>."},
+ {tag:"2-2 النمو والاضمحلال الأسي", q:"عدد سكان مدينة 5000 نسمة ويتزايد بنسبة 15% سنويًا. ما دالة النمو بعد x سنة؟",
+  o:['<span class="math">f(x) = 5000(0.85)<sup>x</sup></span>','<span class="math">f(x) = 5000(15)<sup>x</sup></span>','<span class="math">f(x) = 5000(1.15)<sup>x</sup></span>','<span class="math">f(x) = 5000(1.5)<sup>x</sup></span>'], c:2,
+  w:"النمو بنسبة 15% يعني عامل نمو <span class='math'>1 + 0.15 = 1.15</span>."},
+ {tag:"2-2 النمو والاضمحلال الأسي", q:"عدد الأرانب في منطقة 7000 أرنب ويتناقص بنسبة 10% سنويًا. ما العدد التقديري بعد 3 سنوات؟",
+  o:["6300 أرنب","5103 أرانب","4900 أرنب","9317 أرنبًا"], c:1,
+  w:"<span class='math'>7000×(0.9)<sup>3</sup> = 7000×0.729 = 5103</span>."},
+ {tag:"2-2 النمو والاضمحلال الأسي", q:"عدد سكان مدينة 5000 ويتزايد 15% سنويًا. ما العدد التقديري بعد 5 سنوات؟",
+  o:["حوالي 10057","حوالي 8750","حوالي 7500","حوالي 11500"], c:0,
+  w:"<span class='math'>5000×(1.15)<sup>5</sup> ≈ 5000×2.0114 ≈ 10057</span>."},
+ {tag:"2-2 النمو والاضمحلال الأسي", q:'إيداع <span class="math">QR 1200</span> بفائدة سنوية مركبة 2% تضاف كل 3 أشهر. أي دالة تمثل المبلغ بعد t سنة؟',
+  o:['<span class="math">A = 1200(1.02)<sup>4t</sup></span>','<span class="math">A = 1200(1.005)<sup>4t</sup></span>','<span class="math">A = 1200(1.005)<sup>t</sup></span>','<span class="math">A = 1200(1.02)<sup>t/4</sup></span>'], c:1,
+  w:"كل 3 أشهر = 4 مرات في السنة، فنقسم النسبة على 4: <span class='math'>1 + 0.02/4 = 1.005</span> والأس <span class='math'>4t</span>."},
+ {tag:"3-2 المتتالية الهندسية", q:"أي المتتاليات التالية هندسية؟",
+  o:['<span class="math">2, 10, 18, 26, …</span>','<span class="math">2, 6, 18, 54, …</span>','<span class="math">1, 4, 7, 10, …</span>','<span class="math">2, 4, 6, 8, …</span>'], c:1,
+  w:"في <span class='math'>2, 6, 18, 54</span> كل حد = السابق ×3 (نسبة ثابتة)، والباقي حسابية (فرق ثابت)."},
+ {tag:"3-2 المتتالية الهندسية", q:'أي المتتاليات الهندسية التالية نسبتها الثابتة <span class="math">r = 5</span> ؟',
+  o:['<span class="math">2, 4, 8, 16, …</span>','<span class="math">2, 6, 18, 54, …</span>','<span class="math">2, 10, 50, 250, …</span>','<span class="math">2, 12, 72, 432, …</span>'], c:2,
+  w:"<span class='math'>10÷2 = 5</span> و <span class='math'>50÷10 = 5</span>؛ النسبة الثابتة = أي حد ÷ الذي قبله."},
+ {tag:"3-2 المتتالية الهندسية", q:"ما الصيغة الصريحة لمتتالية هندسية قيمتها الابتدائية 20 ونسبتها الثابتة 1.3؟",
+  o:['<span class="math">a<sub>n</sub> = 1.3(20)<sup>n+1</sup></span>','<span class="math">a<sub>n</sub> = 20(1.3)<sup>n+1</sup></span>','<span class="math">a<sub>n</sub> = 1.3(20)<sup>n−1</sup></span>','<span class="math">a<sub>n</sub> = 20(1.3)<sup>n−1</sup></span>'], c:3,
+  w:"الصيغة الصريحة: <span class='math'>a<sub>n</sub> = a<sub>1</sub>·r<sup>n−1</sup> = 20(1.3)<sup>n−1</sup></span>."},
+ {tag:"3-2 المتتالية الهندسية", q:'ما الصيغة الصريحة للمتتالية <span class="math">240, 120, 60, 30, 15, …</span> ؟',
+  o:['<span class="math">a<sub>n</sub> = 240(2)<sup>n−1</sup></span>','<span class="math">a<sub>n</sub> = ½(240)<sup>n−1</sup></span>','<span class="math">a<sub>n</sub> = 240(½)<sup>n−1</sup></span>','<span class="math">a<sub>n</sub> = 240(½)<sup>n</sup></span>'], c:2,
+  w:"الحد الأول 240 والنسبة <span class='math'>120÷240 = ½</span>، إذن <span class='math'>a<sub>n</sub> = 240(½)<sup>n−1</sup></span>."},
+ {tag:"3-2 المتتالية الهندسية", q:'في المتتالية الهندسية <span class="math">2, 6, 18, 54, …</span> ما الحد العاشر؟',
+  o:["13122","39366","59049","118098"], c:1,
+  w:"<span class='math'>a<sub>10</sub> = 2×3<sup>9</sup> = 2×19683 = 39366</span>."},
+ {tag:"3-2 المتتالية الهندسية", q:'من الصيغة الصريحة <span class="math">a<sub>n</sub> = 7(3)<sup>n−1</sup></span>، ما الحد الخامس؟',
+  o:["189","5103","567","1701"], c:2,
+  w:"<span class='math'>a<sub>5</sub> = 7×3<sup>4</sup> = 7×81 = 567</span>."},
+ {tag:"3-2 المتتالية الهندسية", q:'من الصيغة الارتدادية <span class="math">a<sub>1</sub> = 800</span> ، <span class="math">a<sub>n</sub> = 0.5·a<sub>n−1</sub></span>، ما الحد التاسع؟',
+  o:["6.25","25","1.5625","3.125"], c:3,
+  w:"<span class='math'>a<sub>9</sub> = 800×(0.5)<sup>8</sup> = 800÷256 = 3.125</span>."},
+ {tag:"3-2 المتتالية الهندسية", q:'المتتالية الممثلة في الجدول <span class="math">9, 3, 1, ⅓, 1/9</span> دالتها:',
+  o:['<span class="math">a<sub>n</sub> = 9(3)<sup>n−1</sup></span>','<span class="math">a<sub>n</sub> = 9(⅓)<sup>n−1</sup></span>','<span class="math">a<sub>n</sub> = 3(⅓)<sup>n−1</sup></span>','<span class="math">a<sub>n</sub> = 9(⅓)<sup>n</sup></span>'], c:1,
+  w:"الحد الأول 9 والنسبة <span class='math'>3÷9 = ⅓</span>، إذن <span class='math'>a<sub>n</sub> = 9(⅓)<sup>n−1</sup></span>."},
+ {tag:"3-2 المتتالية الهندسية", q:'ما النسبة الثابتة للمتتالية الهندسية <span class="math">4, 6, 9, 13.5, …</span> ؟',
+  o:["2","1.5","2.5","3"], c:1,
+  w:"<span class='math'>6÷4 = 1.5</span> و <span class='math'>9÷6 = 1.5</span>؛ نسبة ثابتة = 1.5."}
+];
+const PER_ROUND = 16, QTIME = 40;
+/* توزيع الوحدات في الجولة: 3/10/3 بنفس نسب جدول المواصفات (2/6/2 من 10 أسئلة موضوعية) */
+const PER_UNIT = {1:3, 2:10, 3:3};
+function unitOf(q){ return q.tag.startsWith('1-5') ? 1 : q.tag.startsWith('3-2') ? 3 : 2; }
+function buildDeck(){
+  const deck=[];
+  [1,2,3].forEach(u=>{
+    shuffle(POOL.filter(q=>unitOf(q)===u)).slice(0,PER_UNIT[u]).forEach(q=>deck.push(q));
+  });
+  return shuffle(deck);
+}
+
+/* ============ الحالة ============ */
+let deck=[], idx=0, score=0, streak=0, bestStreak=0, correctCount=0;
+let timeLeft=0, timerInt=null, locked=false, muted=false;
+
+const $=id=>document.getElementById(id);
+
+/* ============ صوت ============ */
+let actx=null;
+function tone(f,d,type){
+  if(muted) return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type=type||"sine"; o.frequency.value=f;
+    g.gain.setValueAtTime(0.18,actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+d);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime+d);
+  }catch(e){}
+}
+const sGood=()=>{tone(660,.12);setTimeout(()=>tone(880,.18),110);};
+const sBad =()=>{tone(220,.25,"square");};
+const sTick=()=>{tone(1200,.05,"square");};
+
+/* ============ اللعبة ============ */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startGame(){
+  deck=buildDeck();
+  idx=0; score=0; streak=0; bestStreak=0; correctCount=0;
+  $("startScreen").style.display="none";
+  $("finalScreen").style.display="none";
+  $("gameScreen").style.display="block";
+  $("qTotal").textContent=deck.length;
+  showQ();
+}
+
+function showQ(){
+  locked=false;
+  const q=deck[idx];
+  $("qNum").textContent=idx+1;
+  $("lessonTag").textContent=q.tag;
+  $("qText").innerHTML=q.q;
+  $("feedback").className="feedback";
+  const box=$("opts"); box.innerHTML="";
+  const keys=["أ","ب","ج","د"];
+  const order=shuffle(q.o.map((t,i)=>({t,i})));
+  order.forEach((op,k)=>{
+    const b=document.createElement("button");
+    b.className="opt"; b._ci=op.i;
+    b.innerHTML='<span class="key">'+keys[k]+'</span><span class="ot">'+op.t+'</span>';
+    b.onclick=()=>answer(op.i,b);
+    box.appendChild(b);
+  });
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInt);
+  timeLeft=QTIME;
+  paintTimer();
+  let lastWhole=QTIME;
+  timerInt=setInterval(()=>{
+    timeLeft=Math.max(0,timeLeft-0.2);
+    paintTimer();
+    const w=Math.ceil(timeLeft);
+    if(w!==lastWhole){lastWhole=w; if(w<=5&&w>0) sTick();}
+    if(timeLeft<=0){clearInterval(timerInt); timeUp();}
+  },200);
+}
+function paintTimer(){
+  const pct=timeLeft/QTIME*100;
+  $("tfill").style.width=pct+"%";
+  $("tbar").classList.toggle("low",timeLeft<=8);
+}
+
+function answer(i,btn){
+  if(locked) return;
+  locked=true; clearInterval(timerInt);
+  const q=deck[idx];
+  const opts=[...$("opts").children];
+  // تلوين
+  opts.forEach(b=>{
+    if(b._ci===q.c) b.classList.add("correct");
+    else if(b===btn) b.classList.add("wrong");
+    else b.classList.add("dim");
+    b.disabled=true;
+  });
+  const ok=(i===q.c);
+  let gained=0;
+  if(ok){
+    correctCount++;
+    const timeBonus=Math.round(timeLeft/QTIME*50);
+    streak++; bestStreak=Math.max(bestStreak,streak);
+    const streakBonus=Math.min(streak-1,5)*10;
+    gained=100+timeBonus+streakBonus;
+    score+=gained;
+    sGood();
+    showFb(true,gained,q);
+  }else{
+    streak=0; sBad();
+    showFb(false,0,q);
+  }
+  $("scoreNow").textContent=score;
+  $("streakNow").textContent=streak;
+  setTimeout(nextOnTap,50);
+}
+function timeUp(){
+  if(locked) return;
+  locked=true;
+  const q=deck[idx];
+  [...$("opts").children].forEach(b=>{
+    if(b._ci===q.c) b.classList.add("correct"); else b.classList.add("dim");
+    b.disabled=true;
+  });
+  streak=0; sBad();
+  $("streakNow").textContent=0;
+  showFb(false,0,q,true);
+  setTimeout(nextOnTap,50);
+}
+function showFb(ok,gained,q,timeout){
+  const fb=$("feedback");
+  fb.className="feedback show "+(ok?"ok":"no");
+  const cheers=["أحسنت! 🌟","إجابة موفقة! 👏","رائع، واصل! 💪","ممتاز! 🎯"];
+  $("fbTitle").innerHTML = ok
+    ? cheers[Math.floor(Math.random()*cheers.length)]+' <span class="pts">+'+gained+' نقطة</span>'
+    : (timeout?"⏰ انتهى الوقت!":"❌ إجابة غير صحيحة");
+  $("fbBody").innerHTML=(ok?"":"الإجابة الصحيحة موضحة بالأخضر أعلاه. ")+ "💡 "+q.w;
+}
+function nextOnTap(){
+  const h=()=>{document.removeEventListener("click",h); nextQ();};
+  setTimeout(()=>document.addEventListener("click",h),300);
+}
+function nextQ(){
+  idx++;
+  if(idx>=deck.length) return finish();
+  showQ();
+}
+function finish(){
+  $("gameScreen").style.display="none";
+  const fs=$("finalScreen"); fs.style.display="block";
+  $("finalScore").textContent=score;
+  $("statCorrect").textContent=correctCount+" / "+deck.length;
+  $("statAcc").textContent=Math.round(correctCount/deck.length*100)+"%";
+  $("statBestStreak").textContent=bestStreak;
+  const acc=correctCount/deck.length;
+  const stars= acc>=0.85?3 : acc>=0.6?2 : acc>=0.35?1 : 0;
+  $("stars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
+  $("stars").style.color="var(--gold)";
+  let msg;
+  if(acc>=0.85){msg="مستوى بطل! أنت جاهز للاختبار 🏆"; confetti();}
+  else if(acc>=0.6) msg="أداء قوي! راجع الأسئلة التي فاتتك وستصل للقمة 💪";
+  else if(acc>=0.35) msg="بداية جيدة، أعد المحاولة وستتحسن نتيجتك 📈";
+  else msg="لا بأس! كل محاولة تثبّت المعلومة أكثر، جرّب من جديد 🌱";
+  $("finalMsg").textContent=msg;
+  const best=+(localStorage.getItem("mathGameBest")||0);
+  if(score>best){
+    localStorage.setItem("mathGameBest",score);
+    $("bestFinal").textContent="🎉 رقم قياسي جديد! أفضل نتيجة: "+score;
+  }else{
+    $("bestFinal").textContent="أفضل نتيجة لك: "+best;
+  }
+  tone(523,.15); setTimeout(()=>tone(659,.15),150); setTimeout(()=>tone(784,.3),300);
+}
+function toggleMute(){
+  muted=!muted;
+  $("muteBtn").textContent=muted?"🔇":"🔊";
+}
+/* كونفيتي خفيف */
+function confetti(){
+  const cv=$("confetti"), cx=cv.getContext("2d");
+  cv.width=innerWidth; cv.height=innerHeight;
+  const P=[], colors=["#f6b93b","#1abc9c","#e74c3c","#4fd1b5","#fff"];
+  for(let i=0;i<120;i++)P.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,r:4+Math.random()*5,c:colors[i%5],vy:2+Math.random()*3,vx:-1+Math.random()*2,rot:Math.random()*6});
+  let t=0;
+  (function anim(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.rot+=.1;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);
+      cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);cx.restore();});
+    if(++t<220)requestAnimationFrame(anim); else cx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+/* أفضل نتيجة في شاشة البداية */
+(function(){
+  const best=+(localStorage.getItem("mathGameBest")||0);
+  if(best>0)$("bestStart").textContent="🏆 أفضل نتيجة لك حتى الآن: "+best;
+  /* خطافات معاينة داخلية */
+  const h=location.hash;
+  if(h.indexOf("auto")>=0) startGame();
+  if(h.indexOf("answer")>=0) setTimeout(()=>{startGame(); const q=deck[0]; [...$("opts").children].forEach(b=>{if(b._ci===q.c)b.click();});},300);
+  if(h.indexOf("final")>=0) setTimeout(()=>{
+    deck=shuffle(POOL.slice()).slice(0,1); idx=0; score=0; streak=0; bestStreak=0; correctCount=0;
+    $("startScreen").style.display="none"; $("gameScreen").style.display="block"; $("qTotal").textContent=1;
+    showQ();
+    setTimeout(()=>{const q=deck[0]; [...$("opts").children].forEach(b=>{if(b._ci===q.c)b.click();});},300);
+    setTimeout(()=>{document.body.click();},900);
+  },200);
+})();
+</script>
+</body>
+</html>
